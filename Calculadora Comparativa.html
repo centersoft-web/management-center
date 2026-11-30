@@ -338,6 +338,10 @@
                             <input type="checkbox" id="reajustaInflacao" checked class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500 border-slate-300">
                             <label for="reajustaInflacao" class="text-xs text-slate-700">Reajustar retirada anualmente pela inflação</label>
                         </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="reajustaAluguel" class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500 border-slate-300">
+                            <label for="reajustaAluguel" class="text-xs text-slate-700">Ajustar o valor conforme reajuste de aluguel</label>
+                        </div>
                     </div>
 
                     <!-- Rentabilidade & Inflação -->
@@ -400,6 +404,7 @@
                         <div><span class="font-semibold">Valor médio por imóvel:</span> <span id="printValorMedioImovel"></span></div>
                         <div><span class="font-semibold">Retirada:</span> <span id="printRetirada"></span></div>
                         <div><span class="font-semibold">Correção da retirada pela inflação:</span> <span id="printReajusteInflacao"></span></div>
+                        <div><span class="font-semibold">Ajuste da retirada pelo aluguel:</span> <span id="printReajusteAluguel"></span></div>
                         <div><span class="font-semibold">Rendimento da aplicação:</span> <span id="printRendimentoAplicacao"></span></div>
                         <div><span class="font-semibold">Inflação IPCA:</span> <span id="printInflacao"></span></div>
                         <div><span class="font-semibold">Valorização do imóvel:</span> <span id="printValorizacaoImovel"></span></div>
@@ -651,6 +656,7 @@
         const tipoRetiradaSelect = document.getElementById('tipoRetirada');
         const valorRetiradaInput = document.getElementById('valorRetirada');
         const reajustaInflacaoCheck = document.getElementById('reajustaInflacao');
+        const reajustaAluguelCheck = document.getElementById('reajustaAluguel');
         const rendimentoAplicacaoInput = document.getElementById('rendimentoAplicação');
         const inflacaoInput = document.getElementById('inflacao');
         const valorizacaoImovelInput = document.getElementById('valorizacaoImovel');
@@ -685,6 +691,7 @@
             tipoRetiradaSelect,
             valorRetiradaInput,
             reajustaInflacaoCheck,
+            reajustaAluguelCheck,
             rendimentoAplicacaoInput,
             inflacaoInput,
             valorizacaoImovelInput,
@@ -747,6 +754,7 @@
         // Event Listeners for Dynamic Recalculation
         [
             qtdImoveisInput, reajustaInflacaoCheck,
+            reajustaAluguelCheck,
             rendimentoAplicacaoInput, inflacaoInput, valorizacaoImovelInput,
             yieldAluguelInput, prazoAnosInput
         ].forEach(element => {
@@ -806,6 +814,7 @@
             const yieldAnualAluguel = parsePercentageValue(yieldAluguelInput.value) / 100;
             const prazoAnos = prazoOverride ?? Math.max(1, parseInt(prazoAnosInput.value, 10) || 1);
             const reajustarRetirada = reajustaInflacaoCheck.checked;
+            const reajustarRetiradaAluguel = reajustaAluguelCheck.checked;
 
             // Todas as fontes de retorno são convertidas de taxas nominais para taxas reais
             // pela relação de Fisher: (1 + taxa nominal) / (1 + inflação) - 1.
@@ -857,10 +866,15 @@
             let saldoInicioAno = patrimonioInicial;
 
             for (let mes = 1; mes <= totalMeses; mes++) {
-                // A retirada fica fixa durante os 12 meses e, quando a opção está marcada,
-                // é reajustada uma única vez no início de cada novo ano pelo IPCA anual informado.
-                if (reajustarRetirada && mes > 1 && (mes - 1) % 12 === 0) {
-                    retiradaMensalAtual *= (1 + inflacaoSegura);
+                // A retirada fica fixa durante os 12 meses. No início de cada novo ano,
+                // pode receber a correção pelo IPCA e/ou o adicional do reajuste de aluguel.
+                // O adicional do aluguel é: max(Aluguel Líquido - IPCA, 0), evitando redução.
+                if (mes > 1 && (mes - 1) % 12 === 0) {
+                    const correcaoInflacao = reajustarRetirada ? inflacaoSegura : 0;
+                    const adicionalAluguel = reajustarRetiradaAluguel
+                        ? Math.max(0, yieldAnualAluguel - inflacaoSegura)
+                        : 0;
+                    retiradaMensalAtual *= (1 + correcaoInflacao + adicionalAluguel);
                 }
 
                 // Scenario A: monthly financial return, followed by the common withdrawal target.
@@ -945,6 +959,9 @@
             document.getElementById('printValorMedioImovel').innerText = formatCurrency(patrimonio / qtd);
             document.getElementById('printRetirada').innerText = `${tipoRetiradaTextos[tipo]}: ${valorRetirada}`;
             document.getElementById('printReajusteInflacao').innerText = reajustaInflacaoCheck.checked ? 'Sim, reajuste anual pelo IPCA informado' : 'Não';
+            document.getElementById('printReajusteAluguel').innerText = reajustaAluguelCheck.checked
+                ? 'Sim, adicional anual de Aluguel Líquido menos IPCA, limitado ao mínimo de 0%'
+                : 'Não';
             document.getElementById('printRendimentoAplicacao').innerText = `${formatNumber(parsePercentageValue(rendimentoAplicacaoInput.value), 2)}% a.a.`;
             document.getElementById('printInflacao').innerText = `${formatNumber(parsePercentageValue(inflacaoInput.value), 2)}% a.a.`;
             document.getElementById('printValorizacaoImovel').innerText = `${formatNumber(parsePercentageValue(valorizacaoImovelInput.value), 2)}% a.a.`;
@@ -982,7 +999,7 @@
             }
 
             document.getElementById('heroSubtitle').innerHTML =
-                `A aplicação financeira paga a retirada para sobrevivência${reajustaInflacaoCheck.checked ? ' reajustada anualmente pela inflação' : ''}. Nos imóveis, os aluguéis são consumidos e não reinvestidos; o patrimônio cresce somente pela valorização real. Ao final, a carteira imobiliária equivale a <strong>${formatNumber(resFinal.imoveisMantidosEquivalentes, 1)} imóveis</strong>.`;
+                `A aplicação financeira paga a retirada para sobrevivência${reajustaInflacaoCheck.checked ? ' reajustada anualmente pela inflação' : ''}${reajustaAluguelCheck.checked ? ' com adicional conforme o reajuste líquido do aluguel' : ''}. Nos imóveis, os aluguéis são consumidos e não reinvestidos; o patrimônio cresce somente pela valorização real. Ao final, a carteira imobiliária equivale a <strong>${formatNumber(resFinal.imoveisMantidosEquivalentes, 1)} imóveis</strong>.`;
 
             // 2. Update Metric Cards
             document.getElementById('saldoFinalAplicacao').innerText = formatCurrency(resFinal.saldoFinal);
