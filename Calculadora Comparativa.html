@@ -299,7 +299,7 @@
                         <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Patrimônio Inicial em Imóveis</label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">R$</span>
-                            <input type="text" id="patrimonioInicial" value="" placeholder="Informe o patrimônio" class="w-full pl-10 pr-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                            <input type="text" id="patrimonioInicial" value="" placeholder="Informe o patrimônio" class="w-full pl-10 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                         </div>
                     </div>
 
@@ -307,11 +307,11 @@
                     <div class="grid grid-cols-2 gap-1.5">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Nº Imóveis</label>
-                            <input type="number" id="qtdImoveis" value="" placeholder="Informe" min="1" max="1000" class="w-full px-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                            <input type="number" id="qtdImoveis" value="" placeholder="Informe" min="1" max="1000" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-0.5">Méd. por Imóvel</label>
-                            <div class="py-1 px-2 bg-slate-100 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 truncate" id="valorMedioImovelDisplay">
+                            <div class="w-full px-3 py-2 bg-slate-100 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600 truncate" id="valorMedioImovelDisplay">
                                 R$ 0
                             </div>
                         </div>
@@ -321,16 +321,16 @@
                     <div class="p-2 bg-brand-50/60 rounded-xl border border-brand-100 space-y-1.5">
                         <div class="flex justify-between items-center">
                             <label class="block text-xs font-bold text-brand-900 uppercase tracking-wider">Retirada da Aplicação Financeira</label>
-                            <span class="text-[10px] text-brand-700 font-medium">Incide somente na aplicação</span>
+                            <span class="text-xs text-brand-700 font-medium">Incide somente na aplicação</span>
                         </div>
                         
                         <div class="grid grid-cols-2 gap-1.5">
                             <div>
                                 <input type="hidden" id="tipoRetirada" value="fixo">
-                                <div class="w-full px-2 py-1 bg-brand-50 border border-brand-200 rounded-md text-xs font-semibold text-brand-900">Valor Fixo (R$)</div>
+                                <div class="w-full px-3 py-2 bg-brand-50 border border-brand-200 rounded-lg text-sm font-semibold text-brand-900">Valor Fixo (R$)</div>
                             </div>
                             <div>
-                                <input type="text" id="valorRetirada" value="" placeholder="Informe" class="w-full px-3 py-1 bg-white border border-brand-200 rounded-md text-xs font-bold text-slate-900 focus:ring-2 focus:ring-brand-500">
+                                <input type="text" id="valorRetirada" value="" placeholder="Informe" class="w-full px-3 py-2 bg-white border border-brand-200 rounded-lg text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-brand-500">
                             </div>
                         </div>
 
@@ -345,14 +345,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5" title="Rentabilidade nominal bruta da aplicação">Rend. Aplicação (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="rendimentoAplicação" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="rendimentoAplicação" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Inflação IPCA (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="inflacao" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="inflacao" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
@@ -363,14 +363,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Valorização Imóvel (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="valorizacaoImovel" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="valorizacaoImovel" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Aluguel Líquido (% a.a.) — referência</label>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Aluguel Líquido (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="yieldAluguel" value="" placeholder="Opcional" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="yieldAluguel" value="" placeholder="Opcional" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
