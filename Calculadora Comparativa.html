@@ -98,7 +98,158 @@
                 print-color-adjust: exact;
             }
         }
-    </style>
+    
+
+        /* Ajuste exclusivo de impressão: relatório em A4 com tabela dentro da página. */
+        @page {
+            size: A4 landscape;
+            margin: 10mm;
+        }
+        @media print {
+            html, body {
+                width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                font-size: 9pt !important;
+            }
+            main {
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            main > .grid {
+                display: block !important;
+            }
+            .lg\:col-span-8 {
+                width: 100% !important;
+                max-width: none !important;
+            }
+            .space-y-6 > * + * {
+                margin-top: 4mm !important;
+            }
+            section, #resultHeroCard, .rounded-xl, .rounded-2xl {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            #resultHeroCard {
+                padding: 4mm !important;
+            }
+            #resultHeroCard h3 {
+                font-size: 16pt !important;
+                line-height: 1.15 !important;
+            }
+            #resultHeroCard p,
+            #printParameters,
+            #printParameters * {
+                font-size: 8pt !important;
+                line-height: 1.25 !important;
+            }
+            #printParameters {
+                padding: 4mm !important;
+            }
+            #printParameters .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 1.5mm 5mm !important;
+            }
+            .grid.grid-cols-1.md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 4mm !important;
+            }
+            .grid.grid-cols-1.md\:grid-cols-2 > div {
+                padding: 4mm !important;
+            }
+            #evolutionChart {
+                max-height: 88mm !important;
+            }
+            #evolutionChart + * {
+                max-width: 100% !important;
+            }
+            .h-\[320px\] {
+                height: 88mm !important;
+            }
+            /* O detalhamento começa em uma nova folha e usa toda a largura útil. */
+            main > .mt-10 {
+                page-break-before: always !important;
+                break-before: page !important;
+                margin-top: 0 !important;
+                padding: 3mm !important;
+                width: 100% !important;
+                max-width: none !important;
+                overflow: visible !important;
+            }
+            #tableContainer {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: visible !important;
+            }
+            #tableContainer table {
+                width: 100% !important;
+                max-width: 100% !important;
+                table-layout: fixed !important;
+                border-collapse: collapse !important;
+                font-size: 6.7pt !important;
+                line-height: 1.12 !important;
+            }
+            #tableContainer thead {
+                display: table-header-group !important;
+            }
+            #tableContainer tbody {
+                display: table-row-group !important;
+            }
+            #tableContainer tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #tableContainer th,
+            #tableContainer td {
+                padding: 1.6mm 1mm !important;
+                border: 0.2mm solid #cbd5e1 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                word-break: normal !important;
+                vertical-align: middle !important;
+            }
+            #tableContainer th {
+                font-size: 6.2pt !important;
+                line-height: 1.08 !important;
+                text-align: center !important;
+            }
+            #tableContainer th:nth-child(1),
+            #tableContainer td:nth-child(1) { width: 6% !important; }
+            #tableContainer th:nth-child(2),
+            #tableContainer td:nth-child(2) { width: 12% !important; }
+            #tableContainer th:nth-child(3),
+            #tableContainer td:nth-child(3) { width: 12% !important; }
+            #tableContainer th:nth-child(4),
+            #tableContainer td:nth-child(4) { width: 12% !important; }
+            #tableContainer th:nth-child(5),
+            #tableContainer td:nth-child(5) { width: 11% !important; }
+            #tableContainer th:nth-child(6),
+            #tableContainer td:nth-child(6) { width: 12% !important; }
+            #tableContainer th:nth-child(7),
+            #tableContainer td:nth-child(7) { width: 13% !important; }
+            #tableContainer th:nth-child(8),
+            #tableContainer td:nth-child(8) { width: 12% !important; }
+            #tableContainer th:nth-child(9),
+            #tableContainer td:nth-child(9) { width: 10% !important; }
+            footer {
+                margin-top: 4mm !important;
+                padding: 3mm 0 !important;
+                font-size: 7pt !important;
+            }
+        }
+
+        /* Gráfico em largura total e alta nitidez na impressão A4 paisagem. */
+        @media print {
+            #chartSection { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 4mm !important; box-sizing: border-box !important; overflow: visible !important; }
+            #chartSection > .relative { width: 100% !important; max-width: none !important; height: 95mm !important; box-sizing: border-box !important; }
+            #evolutionChart { display: block !important; width: 100% !important; max-width: 100% !important; }
+        }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
@@ -121,7 +272,7 @@
                 </button>
                 <div class="hidden md:flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300">
                     <i class="fa-solid fa-circle-info text-brand-500"></i>
-                    <span>Cálculos com juros compostos e inflação mensal</span>
+                    <span>Cálculos com juros compostos e taxas reais</span>
                 </div>
             </div>
         </div>
@@ -133,96 +284,93 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             <!-- Left Column: Input Form -->
-            <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 flex flex-col gap-5">
-                <div class="border-b border-slate-100 pb-4">
-                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 flex flex-col gap-2">
+                <div class="border-b border-slate-100 pb-1.5">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
                         <i class="fa-solid fa-sliders text-brand-600"></i> Parâmetros da Simulação
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">Ajuste os valores abaixo para recalcular instantaneamente.</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Ajuste os valores abaixo para recalcular instantaneamente.</p>
                 </div>
 
-                <form id="simulationForm" onsubmit="event.preventDefault();" class="space-y-4">
+                <form id="simulationForm" onsubmit="event.preventDefault();" class="space-y-2">
                     
                     <!-- Patrimônio Inicial -->
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Patrimônio Inicial em Imóveis</label>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Patrimônio Inicial em Imóveis</label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">R$</span>
-                            <input type="text" id="patrimonioInicial" value="0" class="w-full pl-10 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                            <input type="text" id="patrimonioInicial" value="" placeholder="Informe o patrimônio" class="w-full pl-10 pr-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                         </div>
                     </div>
 
                     <!-- Quantidade Inicial de Imóveis -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-2 gap-1.5">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Nº Imóveis</label>
-                            <input type="number" id="qtdImoveis" value="0" min="1" max="1000" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Nº Imóveis</label>
+                            <input type="number" id="qtdImoveis" value="" placeholder="Informe" min="1" max="1000" class="w-full px-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Méd. por Imóvel</label>
-                            <div class="py-2 px-2 bg-slate-100 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 truncate" id="valorMedioImovelDisplay">
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-0.5">Méd. por Imóvel</label>
+                            <div class="py-1 px-2 bg-slate-100 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 truncate" id="valorMedioImovelDisplay">
                                 R$ 0
                             </div>
                         </div>
                     </div>
 
                     <!-- Configuração da Retirada Mensal -->
-                    <div class="p-3 bg-brand-50/60 rounded-xl border border-brand-100 space-y-3">
+                    <div class="p-2 bg-brand-50/60 rounded-xl border border-brand-100 space-y-1.5">
                         <div class="flex justify-between items-center">
-                            <label class="block text-xs font-bold text-brand-900 uppercase tracking-wider">Retirada para Sobrevivência</label>
-                            <span class="text-[10px] text-brand-700 font-medium">Descontado Mês a Mês</span>
+                            <label class="block text-xs font-bold text-brand-900 uppercase tracking-wider">Retirada da Aplicação Financeira</label>
+                            <span class="text-[10px] text-brand-700 font-medium">Incide somente na aplicação</span>
                         </div>
                         
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-2 gap-1.5">
                             <div>
-                                <select id="tipoRetirada" class="w-full px-2 py-1.5 bg-white border border-brand-200 rounded-md text-xs font-medium text-slate-800 focus:ring-2 focus:ring-brand-500">
-                                    <option value="fixo">Valor Fixo (R$)</option>
-                                    <option value="percentual_ano">% do Patrimônio/Ano</option>
-                                    <option value="percentual_mes">% ao Mês</option>
-                                </select>
+                                <input type="hidden" id="tipoRetirada" value="fixo">
+                                <div class="w-full px-2 py-1 bg-brand-50 border border-brand-200 rounded-md text-xs font-semibold text-brand-900">Valor Fixo (R$)</div>
                             </div>
                             <div>
-                                <input type="text" id="valorRetirada" value="0" class="w-full px-3 py-1.5 bg-white border border-brand-200 rounded-md text-xs font-bold text-slate-900 focus:ring-2 focus:ring-brand-500">
+                                <input type="text" id="valorRetirada" value="" placeholder="Informe" class="w-full px-3 py-1 bg-white border border-brand-200 rounded-md text-xs font-bold text-slate-900 focus:ring-2 focus:ring-brand-500">
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2">
                             <input type="checkbox" id="reajustaInflacao" checked class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500 border-slate-300">
-                            <label for="reajustaInflacao" class="text-xs text-slate-700">Corrigir retirada mensal pela inflação</label>
+                            <label for="reajustaInflacao" class="text-xs text-slate-700">Reajustar retirada anualmente pela inflação</label>
                         </div>
                     </div>
 
                     <!-- Rentabilidade & Inflação -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-2 gap-1.5">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1" title="Rentabilidade nominal bruta da aplicação">Rend. Aplicação (% a.a.)</label>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5" title="Rentabilidade nominal bruta da aplicação">Rend. Aplicação (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="rendimentoAplicação" value="0" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="rendimentoAplicação" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Inflação IPCA (% a.a.)</label>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Inflação IPCA (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="inflacao" value="0" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="inflacao" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Imóveis: Valorização & Aluguel -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-2 gap-1.5">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Valorização Imóvel (% a.a.)</label>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Valorização Imóvel (% a.a.)</label>
                             <div class="relative">
-                                <input type="number" id="valorizacaoImovel" value="0" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="valorizacaoImovel" value="" placeholder="Informe" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Aluguel Líquido (% a.a.)</label>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-0.5">Aluguel Líquido (% a.a.) — referência</label>
                             <div class="relative">
-                                <input type="number" id="yieldAluguel" value="0" step="0.1" class="w-full pr-7 pl-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
+                                <input type="number" id="yieldAluguel" value="" placeholder="Opcional" step="0.1" class="w-full pr-7 pl-3 py-1 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-sm">
                                 <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs font-bold">%</span>
                             </div>
                         </div>
@@ -230,18 +378,18 @@
 
                     <!-- Prazo em Anos -->
                     <div>
-                        <div class="flex justify-between items-center mb-1">
+                        <div class="flex justify-between items-center mb-0.5">
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Prazo da Simulação</label>
-                            <span id="prazoValueDisplay" class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded">1 Ano</span>
+                            <span id="prazoValueDisplay" class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded">10 Anos</span>
                         </div>
-                        <input type="range" id="prazoAnos" min="1" max="30" value="1" class="w-full accent-brand-600 bg-slate-200 h-2 rounded-lg cursor-pointer">
+                        <input type="range" id="prazoAnos" min="1" max="30" value="10" class="w-full accent-brand-600 bg-slate-200 h-2 rounded-lg cursor-pointer">
                     </div>
 
                 </form>
             </div>
 
             <!-- Right Column: Key Results & Graphs -->
-            <div class="lg:col-span-8 space-y-6">
+            <div class="lg:col-span-7 space-y-6">
                 
                 <!-- Parâmetros usados: visíveis somente na impressão -->
                 <section id="printParameters" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
@@ -269,7 +417,7 @@
                     <div class="relative z-10 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">
                         <div class="space-y-2 max-w-xl">
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold border border-brand-400/20">
-                                <i class="fa-solid fa-bullseye"></i> Diagnóstico ao final de <span id="heroPrazoText">1 ano</span>
+                                <i class="fa-solid fa-bullseye"></i> Diagnóstico ao final de <span id="heroPrazoText">10 anos</span>
                             </div>
                             <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                                 Com o saldo financeiro você compraria <span id="imoveisFinaisHero" class="text-emerald-400 underline decoration-emerald-500 decoration-4 underline-offset-4">0.0</span> imóveis.
@@ -308,6 +456,10 @@
                                 <span>Total Retirado no Período:</span>
                                 <span id="totalRetiradoAcumulado" class="font-bold text-slate-700">R$ 0</span>
                             </div>
+                            <div class="flex justify-between items-center text-xs text-slate-500 mt-1">
+                                <span>Retirada não atendida:</span>
+                                <span id="totalNaoAtendidoAplicacao" class="font-bold text-rose-600">R$ 0</span>
+                            </div>
                         </div>
                     </div>
 
@@ -329,32 +481,56 @@
                                 <span>Novo Valor por Imóvel:</span>
                                 <span id="valorFuturoUmImovel" class="font-bold text-slate-700">R$ 0</span>
                             </div>
+                            <div class="flex justify-between items-center text-xs text-slate-500 mt-1">
+                                <span>Aluguéis no patrimônio:</span>
+                                <span id="aluguéisAcumuladosFinal" class="font-bold text-slate-700">Não reinvestidos</span>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Chart -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-chart-area text-brand-600"></i> Evolução Patrimonial Ano a Ano
-                            </h3>
-                            <p class="text-xs text-slate-500">Compara os saldos após a mesma retirada mensal: aplicação financeira vs. imóveis com aluguel líquido</p>
-                        </div>
-                        <div class="flex items-center gap-2 text-xs font-medium">
-                            <span class="inline-flex items-center gap-1 text-slate-600"><span class="w-3 h-3 bg-brand-500 rounded-full inline-block"></span> Renda Fixa</span>
-                            <span class="inline-flex items-center gap-1 text-slate-600"><span class="w-3 h-3 bg-slate-700 rounded-full inline-block"></span> Imóveis</span>
-                        </div>
-                    </div>
-
-                    <div class="relative w-full h-[320px]">
-                        <canvas id="evolutionChart"></canvas>
                     </div>
                 </div>
 
             </div>
         </div>
+
+        <!-- Comparativo de 1, 5 e 10 anos: largura total -->
+        <div class="mt-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+            <div class="mb-4">
+                <h3 class="text-base font-bold text-slate-900">Resultado em 1, 5 e 10 anos</h3>
+                <p class="text-xs text-slate-500 mt-1">Imóveis: somente valorização real. Dinheiro: rendimento real menos as retiradas para sobrevivência.</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead><tr class="bg-slate-100 text-slate-700 uppercase tracking-wider">
+                        <th class="py-3 px-4">Prazo</th><th class="py-3 px-4">Dinheiro restante</th><th class="py-3 px-4">Imóveis valorizados</th><th class="py-3 px-4">Diferença</th><th class="py-3 px-4">Maior patrimônio</th>
+                    </tr></thead>
+                    <tbody id="fixedHorizonBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- Interactive Chart: full page width -->
+        <div id="chartSection" class="mt-6 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-area text-brand-600"></i> Evolução Patrimonial Ano a Ano
+                    </h3>
+                    <p class="text-xs text-slate-500">Compara a aplicação após retiradas com os imóveis valorizados; os aluguéis são consumidos e não são reinvestidos</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-medium">
+                    <span class="inline-flex items-center gap-1 text-slate-600"><span class="w-3 h-3 bg-brand-500 rounded-full inline-block"></span> Renda Fixa</span>
+                    <span class="inline-flex items-center gap-1 text-slate-600"><span class="w-3 h-3 bg-slate-700 rounded-full inline-block"></span> Imóveis</span>
+                </div>
+            </div>
+
+            <div class="relative w-full h-[320px]">
+                <canvas id="evolutionChart"></canvas>
+            </div>
+        </div>
+
+
+
 
         <!-- Expandable Yearly Table Section -->
         <div class="mt-10 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
@@ -379,6 +555,7 @@
                             <th class="py-3 px-4">Rendimento Anual (R$)</th>
                             <th class="py-3 px-4 text-amber-600">Retirada Total Ano (R$)</th>
                             <th class="py-3 px-4 text-amber-600">Retirada Mensal (R$)</th>
+                            <th class="py-3 px-4 text-rose-600">Não Atendida no Ano (R$)</th>
                             <th class="py-3 px-4 font-bold text-brand-700">Saldo Final Aplicado (R$)</th>
                             <th class="py-3 px-4">Valor de 1 Imóvel (R$)</th>
                             <th class="py-3 px-4 text-emerald-700 font-bold bg-emerald-50/50 text-center">Nº de Imóveis Equivalentes</th>
@@ -396,7 +573,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
         <div class="max-w-7xl mx-auto px-4">
-            <p>Simulador comparativo financeiro x imobiliário. Os dois cenários suportam a mesma retirada mensal; no cenário imobiliário, o aluguel líquido é usado primeiro e eventual diferença reduz o patrimônio.</p>
+            <p>Simulador comparativo financeiro x imobiliário. No cenário financeiro, a retirada para sobrevivência reduz a aplicação. No cenário imobiliário, os aluguéis são usados para viver e não são reinvestidos; o patrimônio cresce somente pela valorização real dos imóveis.</p>
             <p class="mt-1 text-slate-400">&copy; Simulador de Decisão Patrimonial - Todos os direitos reservados.</p>
         </div>
     </footer>
@@ -501,7 +678,7 @@
 
         // Persistencia local: conserva somente os parametros do ultimo calculo.
         // O motor de calculo e o layout permanecem inalterados.
-        const STORAGE_KEY = 'calculadoraComparativaUltimoCalculo';
+        const STORAGE_KEY = 'calculadoraComparativaComparacaoV2';
         const simulationInputs = [
             patrimonioInicialInput,
             qtdImoveisInput,
@@ -579,40 +756,46 @@
 
         // Handlers dos campos monetários (formatação brasileira ao sair do campo)
         patrimonioInicialInput.addEventListener('input', (e) => {
-            // Filtro leve: mantém apenas dígitos, vírgula, ponto e espaço
-            e.target.value = e.target.value.replace(/[^0-9,.\s]/g, '');
+            // Formatação monetária brasileira em tempo real: 2000000 -> 2.000.000,00.
+            const digits = e.target.value.replace(/\D/g, '');
+            if (!digits) {
+                e.target.value = '';
+            } else {
+                const amount = Number(digits) / 100;
+                e.target.value = amount.toLocaleString('pt-BR', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
             updateSimulation();
+            updateInputVisualState(e.target);
         });
-        patrimonioInicialInput.addEventListener('focus', onMoneyFocus);
+        // Mantém a máscara monetária visível também durante a edição do patrimônio inicial.
         patrimonioInicialInput.addEventListener('blur', onMoneyBlur);
 
         valorRetiradaInput.addEventListener('input', (e) => {
-            e.target.value = e.target.value.replace(/[^0-9,.\s]/g, '');
-            updateSimulation();
-        });
-        valorRetiradaInput.addEventListener('focus', onMoneyFocus);
-        valorRetiradaInput.addEventListener('blur', onMoneyBlur);
-
-        tipoRetiradaSelect.addEventListener('change', () => {
-            // Ao trocar o modo, ajusta a apresentação do valor: moeda quando fixo, número cru quando percentual
-            const currentVal = valorRetiradaInput.value.trim();
-            if (currentVal) {
-                const num = parseBR(currentVal);
-                if (tipoRetiradaSelect.value === 'fixo') {
-                    valorRetiradaInput.value = formatBRL(num);
-                } else {
-                    valorRetiradaInput.value = String(num);
-                }
+            // Formatação monetária brasileira em tempo real: 7000 -> 7.000,00.
+            const digits = e.target.value.replace(/\D/g, '');
+            if (!digits) {
+                e.target.value = '';
+            } else {
+                const amount = Number(digits) / 100;
+                e.target.value = amount.toLocaleString('pt-BR', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
             }
             updateSimulation();
-            updateInputVisualState(valorRetiradaInput);
+            updateInputVisualState(e.target);
         });
+        // Mantém a máscara monetária visível também durante a edição da retirada.
+        valorRetiradaInput.addEventListener('blur', onMoneyBlur);
 
         prazoAnosInput.addEventListener('input', (e) => {
             prazoValueDisplay.innerText = `${e.target.value} ${e.target.value === '1' ? 'Ano' : 'Anos'}`;
         });
 
-        function runSimulation() {
+        function runSimulation(prazoOverride = null) {
             // Inputs Parsing
             const patrimonioInicial = Math.max(0, parseCurrencyValue(patrimonioInicialInput.value));
             const qtdImoveis = Math.max(1, parseInt(qtdImoveisInput.value, 10) || 1);
@@ -621,28 +804,31 @@
             const inflacaoAnual = parsePercentageValue(inflacaoInput.value) / 100;
             const valorizacaoAnualImovel = parsePercentageValue(valorizacaoImovelInput.value) / 100;
             const yieldAnualAluguel = parsePercentageValue(yieldAluguelInput.value) / 100;
-            const prazoAnos = Math.max(1, parseInt(prazoAnosInput.value, 10) || 1);
+            const prazoAnos = prazoOverride ?? Math.max(1, parseInt(prazoAnosInput.value, 10) || 1);
             const reajustarRetirada = reajustaInflacaoCheck.checked;
 
-            // Monthly equivalent rates. Values below -100% are limited to avoid invalid roots.
+            // Todas as fontes de retorno são convertidas de taxas nominais para taxas reais
+            // pela relação de Fisher: (1 + taxa nominal) / (1 + inflação) - 1.
+            // Valores abaixo de -100% são limitados para evitar raízes inválidas.
             const safeAnnualRate = (rate) => Math.max(rate, -0.999999);
-            const rMensalAplicacao = Math.pow(1 + safeAnnualRate(rendimentoAnualNominal), 1 / 12) - 1;
-            const inflacaoMensal = Math.pow(1 + safeAnnualRate(inflacaoAnual), 1 / 12) - 1;
-            const valorizacaoMensalImovel = Math.pow(1 + safeAnnualRate(valorizacaoAnualImovel), 1 / 12) - 1;
+            const inflacaoSegura = safeAnnualRate(inflacaoAnual);
+            const inflacaoMensal = Math.pow(1 + inflacaoSegura, 1 / 12) - 1;
+            const rendimentoRealAnual = ((1 + rendimentoAnualNominal) / (1 + inflacaoSegura)) - 1;
+            const valorizacaoRealAnualImovel = ((1 + valorizacaoAnualImovel) / (1 + inflacaoSegura)) - 1;
+            // O patrimônio imobiliário é deflacionado uma única vez: a valorização é convertida
+            // para taxa real, enquanto o yield permanece como taxa de renda sobre o patrimônio
+            // já expresso em reais de hoje. Isso evita descontar a inflação duas vezes.
+            const retornoNominalAnualImovel = ((1 + valorizacaoAnualImovel) * (1 + yieldAnualAluguel)) - 1;
+            const retornoRealAnualImovel = ((1 + retornoNominalAnualImovel) / (1 + inflacaoSegura)) - 1;
+
+            const rMensalAplicacao = Math.pow(1 + safeAnnualRate(rendimentoRealAnual), 1 / 12) - 1;
+            const valorizacaoMensalImovel = Math.pow(1 + safeAnnualRate(valorizacaoRealAnualImovel), 1 / 12) - 1;
             const yieldMensalAluguel = Math.pow(1 + safeAnnualRate(yieldAnualAluguel), 1 / 12) - 1;
 
             // Initial monthly withdrawal: the same target is applied to both scenarios.
             let retiradaMensalInicial = 0;
-            const tipoRetirada = tipoRetiradaSelect.value;
-            const valorRetiradaInformado = parsePercentageValue(valorRetiradaInput.value);
-
-            if (tipoRetirada === 'fixo') {
-                retiradaMensalInicial = parseCurrencyValue(valorRetiradaInput.value);
-            } else if (tipoRetirada === 'percentual_ano') {
-                retiradaMensalInicial = (patrimonioInicial * (valorRetiradaInformado / 100)) / 12;
-            } else if (tipoRetirada === 'percentual_mes') {
-                retiradaMensalInicial = patrimonioInicial * (valorRetiradaInformado / 100);
-            }
+            const tipoRetirada = 'fixo';
+            retiradaMensalInicial = parseCurrencyValue(valorRetiradaInput.value);
 
             // Scenario A: financial investment.
             let saldoAplicacao = patrimonioInicial;
@@ -650,14 +836,16 @@
             // Scenario B: property portfolio. Fractional property equivalents are allowed so that
             // the monthly withdrawal can be treated consistently without forcing whole-unit sales.
             let patrimonioImoveis = patrimonioInicial;
+            let saldoAlugueis = 0; // Aluguéis são consumidos; não integram o patrimônio.
             let valorUmImovel = valorInicialImovel;
 
             let retiradaMensalAtual = Math.max(0, retiradaMensalInicial);
             let totalRetiradoAplicacao = 0;
             let totalRetiradoImoveis = 0;
             let totalAluguelLiquido = 0;
+            let totalNaoAtendidoAplicacao = 0;
             const yearlyData = [];
-            // O primeiro ciclo de 12 meses e identificado como Ano 0.
+            // Cada ciclo de 12 meses é identificado pelo ano concluído (Ano 1, Ano 2, etc.).
             // O prazo total e o motor de calculo mensal permanecem inalterados.
 
             const totalMeses = prazoAnos * 12;
@@ -665,11 +853,14 @@
             let acumuladoRetiradaAplicacaoAno = 0;
             let acumuladoAluguelAno = 0;
             let acumuladoRetiradaImoveisAno = 0;
+            let acumuladoNaoAtendidoAplicacaoAno = 0;
             let saldoInicioAno = patrimonioInicial;
 
             for (let mes = 1; mes <= totalMeses; mes++) {
-                if (reajustarRetirada && mes > 1) {
-                    retiradaMensalAtual *= (1 + inflacaoMensal);
+                // A retirada fica fixa durante os 12 meses e, quando a opção está marcada,
+                // é reajustada uma única vez no início de cada novo ano pelo IPCA anual informado.
+                if (reajustarRetirada && mes > 1 && (mes - 1) % 12 === 0) {
+                    retiradaMensalAtual *= (1 + inflacaoSegura);
                 }
 
                 // Scenario A: monthly financial return, followed by the common withdrawal target.
@@ -677,32 +868,31 @@
                 saldoAplicacao = Math.max(0, saldoAplicacao + rendimentoMes);
                 acumuladoRendimentoAno += rendimentoMes;
 
-                const retiradaAplicacaoMes = Math.min(saldoAplicacao, retiradaMensalAtual);
+                const retiradaSolicitadaMes = retiradaMensalAtual;
+                const retiradaAplicacaoMes = Math.min(saldoAplicacao, retiradaSolicitadaMes);
+                const naoAtendidoAplicacaoMes = retiradaSolicitadaMes - retiradaAplicacaoMes;
                 saldoAplicacao -= retiradaAplicacaoMes;
                 acumuladoRetiradaAplicacaoAno += retiradaAplicacaoMes;
+                acumuladoNaoAtendidoAplicacaoAno += naoAtendidoAplicacaoMes;
                 totalRetiradoAplicacao += retiradaAplicacaoMes;
+                totalNaoAtendidoAplicacao += naoAtendidoAplicacaoMes;
 
-                // Scenario B: market appreciation, then liquid rent, then the same withdrawal target.
+                // Cenário B: imóveis sem retirada para sobrevivência.
+                // A valorização e o aluguel líquido permanecem integralmente no patrimônio.
                 valorUmImovel = Math.max(0, valorUmImovel * (1 + valorizacaoMensalImovel));
                 patrimonioImoveis = Math.max(0, patrimonioImoveis * (1 + valorizacaoMensalImovel));
 
                 const aluguelLiquidoMes = Math.max(0, patrimonioImoveis * yieldMensalAluguel);
-                const recursosImobiliariosMes = patrimonioImoveis + aluguelLiquidoMes;
-                const retiradaImoveisMes = Math.min(recursosImobiliariosMes, retiradaMensalAtual);
-
-                // Rental surplus is reinvested; if rent is insufficient, the shortfall consumes
-                // an equivalent fractional part of the property portfolio.
-                patrimonioImoveis = Math.max(0, recursosImobiliariosMes - retiradaImoveisMes);
-
+                // O aluguel é usado para sobrevivência e não é reinvestido.
+                // Portanto, não aumenta o patrimônio imobiliário nem forma uma reserva separada.
                 acumuladoAluguelAno += aluguelLiquidoMes;
-                acumuladoRetiradaImoveisAno += retiradaImoveisMes;
                 totalAluguelLiquido += aluguelLiquidoMes;
-                totalRetiradoImoveis += retiradaImoveisMes;
 
                 if (mes % 12 === 0) {
-                    const anoAtual = (mes / 12) - 1;
+                    const anoAtual = mes / 12;
                     const imoveisEqAplicacao = valorUmImovel > 0 ? saldoAplicacao / valorUmImovel : 0;
                     const imoveisEqMantidos = valorUmImovel > 0 ? patrimonioImoveis / valorUmImovel : 0;
+                    const patrimonioTotalCenarioImobiliario = patrimonioImoveis;
 
                     yearlyData.push({
                         ano: anoAtual,
@@ -713,15 +903,19 @@
                         valorUmImovel,
                         imoveisEquivalentes: Math.max(0, imoveisEqAplicacao),
                         patrimonioImoveisTotal: Math.max(0, patrimonioImoveis),
+                        saldoAlugueis: Math.max(0, saldoAlugueis),
+                        patrimonioTotalCenarioImobiliario: Math.max(0, patrimonioTotalCenarioImobiliario),
                         imoveisMantidosEquivalentes: Math.max(0, imoveisEqMantidos),
                         aluguelLiquidoAno: acumuladoAluguelAno,
-                        retiradaImoveisAno: acumuladoRetiradaImoveisAno
+                        retiradaImoveisAno: 0,
+                        naoAtendidoAplicacaoAno: acumuladoNaoAtendidoAplicacaoAno,
                     });
 
                     acumuladoRendimentoAno = 0;
                     acumuladoRetiradaAplicacaoAno = 0;
                     acumuladoAluguelAno = 0;
                     acumuladoRetiradaImoveisAno = 0;
+                    acumuladoNaoAtendidoAplicacaoAno = 0;
                     saldoInicioAno = Math.max(0, saldoAplicacao);
                 }
             }
@@ -735,26 +929,22 @@
                 totalRetiradoAplicacao,
                 totalRetiradoImoveis,
                 totalAluguelLiquido,
+                totalNaoAtendidoAplicacao,
+                retornoRealAnualImovel,
                 yearlyData,
                 resultadoFinal: yearlyData[yearlyData.length - 1]
             };
         }
 
         function updatePrintParameters(patrimonio, qtd) {
-            const tipoRetiradaTextos = {
-                fixo: 'Valor fixo mensal',
-                percentual_ano: '% do patrimônio ao ano',
-                percentual_mes: '% do patrimônio ao mês'
-            };
-            const tipo = tipoRetiradaSelect.value;
-            const valorRetirada = tipo === 'fixo'
-                ? formatCurrency(parseCurrencyValue(valorRetiradaInput.value))
-                : `${formatNumber(parsePercentageValue(valorRetiradaInput.value), 2)}%`;
+            const tipoRetiradaTextos = { fixo: 'Valor fixo mensal' };
+            const tipo = 'fixo';
+            const valorRetirada = formatCurrency(parseCurrencyValue(valorRetiradaInput.value));
             document.getElementById('printPatrimonioInicial').innerText = formatCurrency(patrimonio);
             document.getElementById('printQtdImoveis').innerText = qtd;
             document.getElementById('printValorMedioImovel').innerText = formatCurrency(patrimonio / qtd);
             document.getElementById('printRetirada').innerText = `${tipoRetiradaTextos[tipo]}: ${valorRetirada}`;
-            document.getElementById('printReajusteInflacao').innerText = reajustaInflacaoCheck.checked ? 'Sim' : 'Não';
+            document.getElementById('printReajusteInflacao').innerText = reajustaInflacaoCheck.checked ? 'Sim, reajuste anual pelo IPCA informado' : 'Não';
             document.getElementById('printRendimentoAplicacao').innerText = `${formatNumber(parsePercentageValue(rendimentoAplicacaoInput.value), 2)}% a.a.`;
             document.getElementById('printInflacao').innerText = `${formatNumber(parsePercentageValue(inflacaoInput.value), 2)}% a.a.`;
             document.getElementById('printValorizacaoImovel').innerText = `${formatNumber(parsePercentageValue(valorizacaoImovelInput.value), 2)}% a.a.`;
@@ -792,19 +982,45 @@
             }
 
             document.getElementById('heroSubtitle').innerHTML =
-                `A mesma retirada mensal foi aplicada aos dois cenários. A aplicação entregou <strong>${formatCurrency(simData.totalRetiradoAplicacao)}</strong> e os imóveis entregaram <strong>${formatCurrency(simData.totalRetiradoImoveis)}</strong>, usando primeiro o aluguel líquido. Ao final, a carteira imobiliária equivale a <strong>${formatNumber(resFinal.imoveisMantidosEquivalentes, 1)} imóveis</strong>.`;
+                `A aplicação financeira paga a retirada para sobrevivência${reajustaInflacaoCheck.checked ? ' reajustada anualmente pela inflação' : ''}. Nos imóveis, os aluguéis são consumidos e não reinvestidos; o patrimônio cresce somente pela valorização real. Ao final, a carteira imobiliária equivale a <strong>${formatNumber(resFinal.imoveisMantidosEquivalentes, 1)} imóveis</strong>.`;
 
             // 2. Update Metric Cards
             document.getElementById('saldoFinalAplicacao').innerText = formatCurrency(resFinal.saldoFinal);
             document.getElementById('totalRetiradoAcumulado').innerText = formatCurrency(simData.totalRetiradoAplicacao);
             document.getElementById('patrimonioImoveisFinal').innerText = formatCurrency(resFinal.patrimonioImoveisTotal);
             document.getElementById('valorFuturoUmImovel').innerText = formatCurrency(resFinal.valorUmImovel);
+            document.getElementById('aluguéisAcumuladosFinal').innerText = 'Não reinvestidos';
+            document.getElementById('totalNaoAtendidoAplicacao').innerText = formatCurrency(simData.totalNaoAtendidoAplicacao);
 
+            // Comparativo fixo em 1, 5 e 10 anos, independentemente do prazo do gráfico.
+            updateFixedHorizons();
             // 3. Update Chart
             updateChart(simData.yearlyData);
 
             // 4. Update Yearly Table
             updateTable(simData.yearlyData);
+        }
+
+
+        function updateFixedHorizons() {
+            const tbody = document.getElementById('fixedHorizonBody');
+            tbody.innerHTML = '';
+            [1, 5, 10].forEach((anos) => {
+                const sim = runSimulation(anos);
+                const fim = sim.resultadoFinal;
+                const dinheiro = fim.saldoFinal;
+                const imoveis = fim.patrimonioImoveisTotal;
+                const diferenca = dinheiro - imoveis;
+                const vencedor = Math.abs(diferenca) < 0.01 ? 'Empate' : (diferenca > 0 ? 'Dinheiro aplicado' : 'Imóveis');
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-900">${anos} ${anos === 1 ? 'ano' : 'anos'}</td>
+                    <td class="py-3 px-4 font-semibold text-brand-700">${formatCurrency(dinheiro)}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-700">${formatCurrency(imoveis)}</td>
+                    <td class="py-3 px-4 font-semibold ${diferenca >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${diferenca >= 0 ? '+' : '-'}${formatCurrency(Math.abs(diferenca))}</td>
+                    <td class="py-3 px-4 font-bold">${vencedor}</td>`;
+                tbody.appendChild(tr);
+            });
         }
 
         function updateChart(yearlyData) {
@@ -835,7 +1051,7 @@
                             pointHoverRadius: 6
                         },
                         {
-                            label: 'Patrimônio Imóveis (aluguel e retiradas)',
+                            label: 'Patrimônio em Imóveis (sem somar aluguéis)',
                             data: patrimonioImoveisData,
                             borderColor: '#334155',
                             backgroundColor: 'transparent',
@@ -908,6 +1124,7 @@
                     <td class="py-2.5 px-4 text-emerald-600">+${formatCurrency(d.rendimentoAno)}</td>
                     <td class="py-2.5 px-4 text-amber-600 font-semibold">-${formatCurrency(d.retiradaAno)}</td>
                     <td class="py-2.5 px-4 text-amber-600 font-semibold">-${formatCurrency(d.retiradaAno / 12)}</td>
+                    <td class="py-2.5 px-4 text-rose-600 font-semibold">${formatCurrency(d.naoAtendidoAplicacaoAno)}</td>
                     <td class="py-2.5 px-4 font-bold text-brand-700">${formatCurrency(d.saldoFinal)}</td>
                     <td class="py-2.5 px-4 text-slate-600">${formatCurrency(d.valorUmImovel)}</td>
                     <td class="py-2.5 px-4 text-center font-extrabold bg-emerald-50/30 text-emerald-800">
@@ -933,6 +1150,26 @@
                 toggleText.innerText = 'Mostrar Tabela Detalhada';
             }
         }
+
+        // Re-renderiza o gráfico em alta resolução antes da impressão.
+        let chartScreenDevicePixelRatio = null;
+        window.addEventListener('beforeprint', () => {
+            if (!chartInstance) return;
+            chartScreenDevicePixelRatio = chartInstance.options.devicePixelRatio;
+            chartInstance.options.animation = false;
+            chartInstance.options.devicePixelRatio = 3;
+            const chartArea = document.querySelector('#chartSection > .relative');
+            const width = chartArea ? Math.max(1, Math.round(chartArea.getBoundingClientRect().width)) : undefined;
+            const height = chartArea ? Math.max(1, Math.round(chartArea.getBoundingClientRect().height)) : undefined;
+            chartInstance.resize(width, height);
+            chartInstance.update('none');
+        });
+        window.addEventListener('afterprint', () => {
+            if (!chartInstance) return;
+            chartInstance.options.devicePixelRatio = chartScreenDevicePixelRatio || window.devicePixelRatio || 1;
+            chartInstance.resize();
+            chartInstance.update('none');
+        });
 
         window.onload = function() {
             updateSimulation();
