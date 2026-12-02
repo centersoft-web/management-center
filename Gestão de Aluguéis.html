@@ -437,7 +437,7 @@
                           <b id="dash-recebido-mes" class="block text-base sm:text-lg font-black text-emerald-800 mt-1">R$ 0,00</b>
                       </div>
                       <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5">
-                          <span class="block text-[9px] uppercase font-bold text-sky-700 tracking-wider">Recebido no ano</span>
+                          <span id="dash-label-acumulado" class="block text-[9px] uppercase font-bold text-sky-700 tracking-wider">Acumulado até o mês</span>
                           <b id="dash-recebido-ano" class="block text-base sm:text-lg font-black text-sky-800 mt-1">R$ 0,00</b>
                       </div>
                       <div class="bg-violet-50 border border-violet-200 rounded-xl p-2.5">
@@ -947,7 +947,8 @@
             simpl: row.querySelector('.in-simpl').value, encpj: row.querySelector('.in-encpj').value
         }));
         localStorage.setItem(`data_${currentYear}_mes_${currentMonthIdx}`, JSON.stringify(data));
-        updateAnnualTotal(); 
+        updateAnnualTotal();
+        if (typeof atualizarDashboardExecutivo === 'function') atualizarDashboardExecutivo();
         if(verbose) alert("Dados salvos com sucesso!");
     }
 
@@ -964,6 +965,7 @@
         }
         if(tbody.children.length === 0) for(let i=0; i < 5; i++) addRow();
         recalcMes();
+        if (typeof atualizarDashboardExecutivo === 'function') atualizarDashboardExecutivo();
     }
 
     function switchMonth(idx) { 
@@ -1635,7 +1637,7 @@
               if ((r.n || r.unidade) && textoReajusteEhDoMes(r.r, currentMonthIdx)) reajustes.push(r);
           });
 
-          for (let m = 0; m < 12; m++) {
+          for (let m = 0; m <= currentMonthIdx; m++) {
               const lista = m === currentMonthIdx ? atual : dadosMesSalvos(m);
               lista.forEach(r => {
                   recebidoAno += valorRecebidoRegistro(r);
@@ -1644,6 +1646,9 @@
           }
 
           const setTxt = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+          const rotuloMes = document.querySelector('#dash-recebido-mes')?.previousElementSibling;
+          if (rotuloMes) rotuloMes.textContent = `Recebido em ${meses[currentMonthIdx]}`;
+          setTxt('dash-label-acumulado', `Acumulado até ${meses[currentMonthIdx]}`);
           setTxt('dash-recebido-mes', brl(recebidoMes));
           setTxt('dash-recebido-ano', brl(recebidoAno));
           setTxt('dash-unidades', String(unidades.size));
