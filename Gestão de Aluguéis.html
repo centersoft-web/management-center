@@ -346,11 +346,6 @@
                 </div>
             </div>
 
-            <!-- Card Acumulado Anual -->
-            <div class="bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700 text-right w-full sm:w-auto flex flex-row sm:flex-col justify-between items-center sm:items-end">
-                <span class="text-[10px] uppercase font-semibold text-slate-300 tracking-wider">TOTAL ACUMULADO <span id="label-year-badge"></span></span>
-                <span id="grand-annual-total" class="text-lg sm:text-2xl font-black text-emerald-400 tracking-tight">R$ 0,00</span>
-            </div>
         </div>
     </header>
 
@@ -983,7 +978,18 @@
 
     function changeYear() { saveData(false); currentYear = document.getElementById('current-year-select').value; localStorage.setItem('selected_year', currentYear); loadMonthData(currentMonthIdx); updateAnnualTotal(); }
     function saveLocador() { localStorage.setItem('locador_nome', document.getElementById('locador-nome').value); }
-    function updateAnnualTotal() { let t = 0; for(let i=0; i<12; i++){ JSON.parse(localStorage.getItem(`data_${currentYear}_mes_${i}`)||'[]').forEach(x => t += x.recebido !== undefined ? parseBR(x.recebido) : (parseBR(x.v) + parseBR(x.e) - parseBR(x.ir))); } document.getElementById('grand-annual-total').innerText = t.toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); document.getElementById('label-year-badge').innerText = currentYear; }
+    function updateAnnualTotal() {
+        let t = 0;
+        for(let i=0; i<12; i++) {
+            JSON.parse(localStorage.getItem(`data_${currentYear}_mes_${i}`) || '[]').forEach(x =>
+                t += x.recebido !== undefined ? parseBR(x.recebido) : (parseBR(x.v) + parseBR(x.e) - parseBR(x.ir))
+            );
+        }
+        const totalHeader = document.getElementById('grand-annual-total');
+        const anoHeader = document.getElementById('label-year-badge');
+        if (totalHeader) totalHeader.innerText = t.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+        if (anoHeader) anoHeader.innerText = currentYear;
+    }
     
     function copyFromPreviousMonth() { 
         if(currentMonthIdx === 0) return alert("Não há mês anterior."); 
