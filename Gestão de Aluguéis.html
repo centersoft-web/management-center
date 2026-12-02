@@ -991,20 +991,29 @@
         if (anoHeader) anoHeader.innerText = currentYear;
     }
     
-    function copyFromPreviousMonth() { 
-        if(currentMonthIdx === 0) return alert("Não há mês anterior."); 
-        const prev = localStorage.getItem(`data_${currentYear}_mes_${currentMonthIdx - 1}`); 
-        if(prev) { 
-            const tbody = document.getElementById('rent-rows'); 
-            tbody.innerHTML = ''; 
-            JSON.parse(prev).forEach((d) => { 
-                const row = criarLinha();
-                preencherLinha(row, d, true);
-                tbody.appendChild(row); 
-            }); 
-            recalcMes();
-            saveData(false); 
-        } 
+    function copyFromPreviousMonth() {
+        const anoAtualNumero = parseInt(currentYear, 10);
+        const mesOrigem = currentMonthIdx === 0 ? 11 : currentMonthIdx - 1;
+        const anoOrigem = currentMonthIdx === 0 ? anoAtualNumero - 1 : anoAtualNumero;
+        const chaveOrigem = `data_${anoOrigem}_mes_${mesOrigem}`;
+        const prev = localStorage.getItem(chaveOrigem);
+
+        if (!prev) {
+            return alert(`Não há dados em ${meses[mesOrigem]} de ${anoOrigem} para copiar.`);
+        }
+
+        const dadosAnteriores = JSON.parse(prev);
+        const tbody = document.getElementById('rent-rows');
+        tbody.innerHTML = '';
+
+        dadosAnteriores.forEach((d) => {
+            const row = criarLinha();
+            preencherLinha(row, d, true);
+            tbody.appendChild(row);
+        });
+
+        recalcMes();
+        saveData(false);
     }
 
     function clearCurrentMonth() { if(confirm(`Limpar ${meses[currentMonthIdx]}?`)) { localStorage.removeItem(`data_${currentYear}_mes_${currentMonthIdx}`); loadMonthData(currentMonthIdx); updateAnnualTotal(); } }
