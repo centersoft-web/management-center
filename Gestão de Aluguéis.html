@@ -1695,17 +1695,24 @@
                   const normalizarChave = valor => String(valor || '')
                       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
                       .trim().replace(/\s+/g, ' ').toUpperCase();
-                  const unidadeChave = normalizarChave(r.unidade || 'SEM UNIDADE');
-                  const inquilinoChave = normalizarChave(r.n || 'SEM INQUILINO');
-                  if (!unidadeChave && !inquilinoChave) return;
+                  const unidadeChave = normalizarChave(r.unidade);
+                  const inquilinoChave = normalizarChave(r.n);
+                  const receitaRegistro = valorRecebidoRegistro(r);
+                  const irRegistro = parseBR(r.ir);
+
+                  // Ignora linhas vazias ou sem vínculo real no ano selecionado.
+                  // Elas podem existir como linhas de preenchimento, mas não devem aparecer no dashboard.
+                  if (!unidadeChave || !inquilinoChave) return;
+                  if (receitaRegistro === 0 && irRegistro === 0 && !r.d) return;
+
                   // A consolidação usa a combinação imóvel + inquilino. Assim, uma troca
                   // de ocupante cria uma nova linha sem perder o histórico do ocupante anterior.
                   const chave = `${unidadeChave}||${inquilinoChave}`;
-                  if (!mapa.has(chave)) mapa.set(chave, { unidade: r.unidade || 'Sem unidade', nome: r.n || 'Sem inquilino', receita: 0, ir: 0, meses: 0, pagos: 0 });
+                  if (!mapa.has(chave)) mapa.set(chave, { unidade: r.unidade.trim(), nome: r.n.trim(), receita: 0, ir: 0, meses: 0, pagos: 0 });
                   const item = mapa.get(chave);
-                  item.receita += valorRecebidoRegistro(r);
-                  item.ir += parseBR(r.ir);
-                  if (parseBR(r.v) > 0 || valorRecebidoRegistro(r) !== 0) {
+                  item.receita += receitaRegistro;
+                  item.ir += irRegistro;
+                  if (parseBR(r.v) > 0 || receitaRegistro !== 0) {
                       item.meses++;
                       if (r.d) item.pagos++;
                   }
