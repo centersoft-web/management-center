@@ -878,4 +878,49 @@
                 : (aliquota * 100).toFixed(2) + '% marginal / ' + aliquotaEfetiva.toFixed(2) + '% efetiva';
             document.getElementById('valImpostoFinal').innerText = formatarMoeda(impostoDevido);
         }
-    </script></body></html>
+  
+
+          /* =========================================================
+             PERSISTENCIA AUTOMATICA DOS DADOS DO FORMULARIO
+             ========================================================= */
+          const STORAGE_KEY = 'simulador_imobiliario_dados';
+
+          function salvarDados() {
+              const dados = {};
+              document.querySelectorAll('input, select, textarea').forEach(campo => {
+                  if (campo.id) dados[campo.id] = campo.value;
+              });
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+          }
+
+          function restaurarDados() {
+              const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+              if (!dadosSalvos) return;
+
+              try {
+                  const dados = JSON.parse(dadosSalvos);
+                  Object.keys(dados).forEach(id => {
+                      const campo = document.getElementById(id);
+                      if (campo) campo.value = dados[id];
+                  });
+
+                  if (document.getElementById('temUsufruto')?.value === 'sim') {
+                      document.getElementById('boxUsufruto')?.classList.remove('hidden');
+                  } else {
+                      document.getElementById('boxUsufruto')?.classList.add('hidden');
+                  }
+
+                  if (typeof toggleTornaInput === 'function') toggleTornaInput();
+                  if (typeof atualizarValorImovelPermutado === 'function') atualizarValorImovelPermutado();
+              } catch (erro) {
+                  console.warn('Nao foi possivel restaurar os dados salvos.', erro);
+              }
+          }
+
+          document.addEventListener('input', salvarDados);
+          document.addEventListener('change', salvarDados);
+          document.getElementById('btnLimpar')?.addEventListener('click', () => setTimeout(salvarDados, 0));
+          document.getElementById('btnLimparGcap')?.addEventListener('click', () => setTimeout(salvarDados, 0));
+          window.addEventListener('load', restaurarDados);
+
+  </script></body></html>
